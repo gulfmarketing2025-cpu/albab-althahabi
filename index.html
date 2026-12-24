@@ -187,7 +187,26 @@ footer{background:#26130b;color:#dcc4ac;padding:52px 0 40px;font-size:16px}
 .plate:after{content:"";position:absolute;top:0;bottom:0;width:46px;left:-80px;background:linear-gradient(90deg,transparent,#fffbe9b0,transparent);transform:skewX(-20deg);animation:shine 5s 1s infinite}
 @keyframes shine{0%,65%{transform:translateX(0) skewX(-20deg)}100%{transform:translateX(480px) skewX(-20deg)}}
 
-.dock{display:none}
+.dock,.quick,.tip,.seg,.burger{display:none}
+/* خط التقدم */
+.bar{position:absolute;bottom:0;inset-inline:0;height:3px;background:var(--metal);transform:scaleX(0);transform-origin:right}
+/* قائمة الموبايل: ضلفتين باب يقفلوا وعليهم الروابط */
+.burger{width:46px;height:46px;border:0;background:none;padding:11px;margin-inline-start:-6px}
+.burger i{display:block;height:3px;border-radius:3px;background:var(--brass-hi);margin:5px 0;transition:transform .35s var(--ease),opacity .2s}
+[aria-expanded=true].burger i:nth-child(1){transform:translateY(8px) rotate(45deg)}[aria-expanded=true].burger i:nth-child(2){opacity:0}[aria-expanded=true].burger i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.menu{display:block;position:fixed;inset:70px 0 0;z-index:19;visibility:hidden;overflow:hidden auto;transition:visibility .5s}
+.menu>i{position:absolute;top:0;bottom:0;min-height:100%;width:50.2%;background:linear-gradient(90deg,#4a2a1a,#5d3522 50%,#4a2a1a);transform:scaleX(0);transition:transform .5s var(--ease)}
+.menu>i:first-child{right:0;transform-origin:right;border-left:1px solid #2b160c}.menu>i:nth-child(2){left:0;transform-origin:left}
+.menu ul{position:relative;padding:18px 26px 110px}.menu a{background:none;padding:0;display:flex;align-items:center;justify-content:space-between;min-height:62px;border-bottom:1px solid #7d4d33;color:#fff3df;text-decoration:none;font-size:21px;font-weight:600}
+.menu li{opacity:0;transform:translateY(18px)}.menu.on{visibility:visible}.menu.on>i{transform:none}.menu.on li{opacity:1;transform:none;transition:opacity .35s,transform .45s var(--ease);transition-delay:calc(.22s + var(--d)*45ms)}
+.menu svg{color:var(--brass)}
+/* بصمة القفل وزر الستارة */
+.scan{position:absolute;left:67.300%;top:30.200%;width:56px;height:56px;margin:-28px;border:0;border-radius:50%;background:none;padding:0}
+.scan:before,.scan:after{content:"";position:absolute;inset:8px;border-radius:50%;border:2px solid var(--brass-hi)}.scan:after{animation:ring 1.800s ease-out infinite}
+.ok .scan:before{border-color:#5fe39d;box-shadow:0 0 18px 4px #5fe39d;background:#5fe39d55}.ok .scan:after{animation:none;opacity:0}
+.hint{position:absolute;bottom:14px;right:50%;transform:translateX(50%);white-space:nowrap;background:#17233de6;color:#fff;border:0;border-radius:6px;font-size:15px;padding:8px 16px;min-height:44px;display:flex;align-items:center;pointer-events:none;transition:background-color .3s}.ok .hint{background:#17694a}
+.js .doorframe.ok .swing{transform:rotateY(26deg)}.swing{position:relative;transform-origin:left;transition:transform .8s var(--ease)}
+.pull{position:absolute;z-index:2;bottom:18px;left:18px;min-height:48px;padding:8px 18px;border:0;border-radius:6px;background:var(--walnut);color:var(--brass-hi);font-weight:600;font-size:16px}html:not(.js) :is(.pull,.scan,.hint){display:none}
 /* الحركة عند الظهور */
 .js .rv{opacity:0;transform:translateY(26px)}
 .js .rv.in{opacity:1;transform:none;transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:calc(var(--d,0)*90ms)}
@@ -196,24 +215,69 @@ footer{background:#26130b;color:#dcc4ac;padding:52px 0 40px;font-size:16px}
 .js .doorframe.rv{opacity:1;transform:none}
 .js .pl{opacity:0;transform:translateY(-26px)}.js .in .pl{opacity:1;transform:none;transition:opacity .35s,transform .5s var(--ease);transition-delay:calc(var(--d)*70ms)}
 
-@media(max-width:1020px){nav{display:none}.mats,.fin{grid-template-columns:1fr 1fr}.order{grid-template-columns:1fr}.slip{position:static}.steps{grid-template-columns:1fr 1fr;row-gap:52px}.home{grid-template-columns:1fr 1fr}.foot{grid-template-columns:1fr 1fr}.plate{justify-self:start}}
+@media(max-width:1020px){header nav{display:none}.burger{display:block}.mats,.fin{grid-template-columns:1fr 1fr}.order{grid-template-columns:1fr}.slip{position:static}.steps{grid-template-columns:1fr 1fr;row-gap:52px}.home{grid-template-columns:1fr 1fr}.foot{grid-template-columns:1fr 1fr}.plate{justify-self:start}}
 @media(max-width:1100px){
 .hero:before{display:none}.hero picture img{position:static;height:auto;aspect-ratio:2/1;object-position:0 40%}
 .hero .wrap{min-height:0;padding-block:30px 44px}.hero .txt{width:100%}.hero p{margin:12px 0 22px;max-width:60ch}
 }
 @media(max-width:780px){
-body{font-size:16px}footer{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
-.hero picture img{aspect-ratio:1/.92;object-position:50% 12%}
-.hero .wrap{padding-block:26px 40px}.hero p{font-size:17px}
-.anat,.split,.split.flip,.prep,.faq{grid-template-columns:1fr}.stage{width:min(82%,340px)}
-.drawers{grid-template-columns:1fr;gap:24px;padding-bottom:26px}
-.split .pic{order:-1}
-.room>picture img{height:68vw;min-height:300px;object-position:62% 60%}
-header .btn{display:none}
-.dock{display:grid;grid-template-columns:1fr 1fr;position:fixed;inset-inline:0;bottom:0;z-index:30;padding-bottom:env(safe-area-inset-bottom,0px);background:#17694a}
-.dock .btn{border-radius:0;min-height:62px}.dock .btn:hover{transform:none}
+html{scroll-padding-top:74px}body{font-size:16px;line-height:1.75}
+.wrap{width:calc(100% - 36px)}.band{padding-block:56px}
+h2{font-size:29px}.lead{font-size:16.500px;margin-top:10px}
+header .wrap{height:62px;gap:10px}.logo{font-size:23px}.logo svg{width:28px;height:37px}
+header .btn{display:inline-flex;width:46px;padding:0;border-radius:50%}header .btn .num{display:none}
+.menu{top:62px}
+/* واجهة الموبايل */
+.hero{background:var(--walnut)}
+.hero picture img{aspect-ratio:auto;height:min(61svh,540px);object-position:60% 0;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+.hero .wrap{margin-top:-96px;padding-block:0 30px;position:relative}
+h1{font-size:clamp(38px,11.200vw,50px);color:#fff3df}.hero p{color:#ecd9c3;font-size:16.500px;margin:10px 0 20px}
+.hero .row,.end .row{display:none}
+.quick{display:flex;gap:10px;overflow-x:auto;margin:22px -18px 0;padding-inline:18px;scrollbar-width:none}.quick::-webkit-scrollbar{display:none}
+.quick a{flex:none;display:flex;align-items:center;gap:8px;min-height:46px;padding:4px 16px;border:1.5px solid #7d4d33;border-radius:6px;text-decoration:none;color:#f8ecdc;background:#4a2a1a}.quick svg{color:var(--brass-hi)}
+/* الباب */
+#doors{background:linear-gradient(var(--walnut),#4a2a1a)}
+.anat{grid-template-columns:minmax(0,1fr);gap:0;margin-top:24px}.stage{width:min(76vw,310px)}.js .parts{display:none}
+.js .tip{display:block;position:relative;z-index:1;margin-top:16px;background:var(--white);color:var(--ink);padding:20px 20px 16px;border-radius:8px;box-shadow:0 14px 30px #0006;touch-action:pan-y}
+.tip h3{font-size:21px}.tip p{min-height:7em}.tip .nav{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.tip .nav button{width:48px;height:48px;border:0;border-radius:50%;background:var(--walnut);color:var(--brass-hi);display:grid;place-items:center}
+.tip .dots{display:flex;gap:7px}.tip .dots i{width:9px;height:9px;border-radius:9px;background:#d8c6a9;transition:width .3s,background-color .3s}.tip .dots i.on{width:26px;background:var(--brass)}
+.tip.go h3,.tip.go p{animation:slip .4s var(--ease)}@keyframes slip{from{opacity:0;transform:translateX(-26px)}}
+/* غرف النوم */
+.split,.split.flip,.faq,.prep{grid-template-columns:minmax(0,1fr);gap:28px}.split .pic{order:-1}
+#rooms{padding-top:0}#rooms .pic{margin-inline:-18px}.mitre{padding:0 0 12px}.mitre:before{display:none}.mitre img{width:100%;height:88vw;object-fit:cover;object-position:38% 100%}
+#rooms .defs{gap:12px}#rooms .defs>div{background:var(--white);padding:16px 18px;border-radius:8px;box-shadow:0 3px 14px #3a201514}
+.drawers{grid-template-columns:minmax(0,1fr);gap:22px;margin:36px -4px 0;padding:14px 14px 26px;border-radius:6px}
+.drawer{padding:40px 22px 22px}.js .drawer.rv{transform:translateY(-46px) scale(.94);box-shadow:none}.js .drawer.rv.in{transform:none;box-shadow:0 12px 0 #24120a}.drawer:active{filter:brightness(1.08)}
+/* الأقفال */
+.doorframe{width:100%;padding:12px 12px 0}
+.seg{display:grid;grid-template-columns:1fr 1fr;position:relative;margin-top:22px;background:#0e182d;border-radius:8px;padding:5px;isolation:isolate}
+.seg:before{content:"";position:absolute;z-index:-1;inset:5px auto 5px 5px;width:calc(50% - 5px);border-radius:6px;background:var(--metal);transition:transform .4s var(--ease)}.seg[data-s="0"]:before{transform:translateX(100%)}
+.seg button{min-height:50px;border:0;background:none;font-weight:600;color:#bcc4d4}.seg [aria-pressed=true]{color:#2b180d}
+table{margin-top:10px;font-size:16.500px}thead{display:none}tbody th{width:32%}th,td{padding-left:0}
+table[data-show="0"] td:nth-child(3),table[data-show="1"] td:nth-child(2){display:none}td{animation:slip .4s var(--ease)}
+/* الخامات: سحب باللمس */
+#floors .pic{margin-inline:-18px}#floors{padding-top:0}.stagger img{height:86vw;object-fit:cover;object-position:32% 50%}
+.mats{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:34px -18px 0;padding:4px 18px 18px;scroll-padding-inline:18px;scrollbar-width:none}.mats::-webkit-scrollbar{display:none}
+.mats>div{flex:0 0 79%;scroll-snap-align:start;background:var(--plaster);border-radius:8px;overflow:hidden;box-shadow:0 4px 16px #3a20151f}.js .mats .rv{opacity:1;transform:none}
+.sw{height:170px;margin:0}.mats h3{padding:16px 18px 0}.mats p{padding:0 18px 20px}
+/* الستائر */
+.room>picture img{height:118vw;max-height:74svh;object-position:58% 50%}
+.fin{grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}.fin>div{background:var(--plaster);padding:18px 16px;border-radius:8px}.fin h3{font-size:18px}.fin p{font-size:15px;line-height:1.65}
+/* الطلب */
+.order{gap:20px;margin-top:28px}.chips{gap:9px}.chips span{padding:6px 14px}fieldset{margin-bottom:22px}.slip{padding:22px 20px;border-radius:8px}
+/* الخطوات */
+.steps{display:block;margin:34px 0 0!important;padding-right:22px}.steps li{padding:4px 40px 30px 0;border:0;border-right:3px solid var(--brass)}.steps li:last-child{border-color:transparent;padding-bottom:0}.steps li:before{top:0;right:-23px}
+.prep{margin-top:44px;gap:18px}.prep dl{gap:12px}.prep dl>div{background:#4a2a1a;border-radius:8px;padding:14px}.prep dd{font-size:15px;line-height:1.65}
+.home{grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}.home li{display:block;background:var(--white);border:0;border-radius:8px;padding:18px 16px;box-shadow:0 3px 14px #3a201514}.home h3{font-size:18px;margin-top:8px}.home p{font-size:15px;line-height:1.65}
+summary{font-size:17px;min-height:56px}
+.end .num{font-size:12.800vw}.foot{grid-template-columns:minmax(0,1fr);gap:26px}.plate{justify-self:stretch}
+footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.dock{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;inset-inline:0;bottom:0;z-index:30;padding:9px 14px calc(9px + env(safe-area-inset-bottom,0px));background:#26130b;box-shadow:0 -6px 20px #0004}
+.dock .btn{min-height:50px;padding:6px}.dock .solid{background:var(--metal);color:#2b180d}.dock.pop .wa{animation:pop .45s var(--ease)}@keyframes pop{40%{transform:scale(1.07)}}
+.btn:active,.quick a:active{transform:scale(.96)}
 }
-@media(max-width:560px){.steps,.home,.prep dl,.foot{grid-template-columns:1fr}.mats,.fin{gap:28px 18px}.sw{height:96px}.hero .btn{flex:1}.plate{justify-self:stretch}th,td{padding-left:8px;font-size:15px}}
+@media(max-width:350px){.prep dl,.home,.fin{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.first .leafs{display:none}}
 </style>
 <script>
@@ -230,11 +294,13 @@ try{if(!sessionStorage.d){document.documentElement.classList.add('first');sessio
 <symbol id="lg" viewBox="0 0 32 42"><path d="M2 41V3h28v38" fill="none" stroke="#c79a45" stroke-width="3"/><path class="leaf" d="M6 7h20v34H6z" fill="#f0d596"/><circle cx="10.500" cy="25" r="1.800" fill="#3a2015"/></symbol>
 </defs></svg>
 
-<header><div class="wrap">
+<header><i class="bar" aria-hidden="true"></i><div class="wrap">
+<button class="burger" aria-label="القائمة" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
 <a class="logo" href="#main" aria-label="الباب الذهبي، الرئيسية"><svg viewBox="0 0 32 42" aria-hidden="true"><path d="M2 41V3h28v38" fill="none" stroke="#c79a45" stroke-width="3"/><path class="leaf" d="M6 7h20v34H6z" fill="#f0d596"/><circle cx="10.500" cy="25" r="1.800" fill="#3a2015"/></svg>الباب الذهبي</a>
 <nav aria-label="أقسام الموقع"><a href="#doors">الأبواب</a><a href="#rooms">غرف النوم</a><a href="#locks">الأقفال</a><a href="#floors">الأرضيات والجدران</a><a href="#order">اطلب خدمة</a><a href="#faq">أسئلة</a></nav>
 <a class="btn gold" href="tel:+966576069248"><svg class="i"><use href="#tel"/></svg><span class="num">0576069248</span></a>
 </div></header>
+<nav class="menu" id="menu" aria-label="قائمة الموبايل"><i></i><i></i><ul><li style="--d:0"><a href="#doors">الأبواب<svg class="i" aria-hidden="true"><path d="M15 5l-7 6 7 6"/></svg></a></li><li style="--d:1"><a href="#rooms">غرف النوم وايكيا<svg class="i" aria-hidden="true"><path d="M15 5l-7 6 7 6"/></svg></a></li><li style="--d:2"><a href="#locks">الأقفال<svg class="i" aria-hidden="true"><path d="M15 5l-7 6 7 6"/></svg></a></li><li style="--d:3"><a href="#floors">الأرضيات والجدران<svg class="i" aria-hidden="true"><path d="M15 5l-7 6 7 6"/></svg></a></li><li style="--d:4"><a href="#finish">الستائر والمرايات<svg class="i" aria-hidden="true"><path d="M15 5l-7 6 7 6"/></svg></a></li><li style="--d:5"><a href="#order">اطلب خدمة<svg class="i" aria-hidden="true"><path d="M15 5l-7 6 7 6"/></svg></a></li><li style="--d:6"><a href="#home">الصيانة المنزلية<svg class="i" aria-hidden="true"><path d="M15 5l-7 6 7 6"/></svg></a></li><li style="--d:7"><a href="#faq">أسئلة<svg class="i" aria-hidden="true"><path d="M15 5l-7 6 7 6"/></svg></a></li></ul></nav>
 
 <main id="main">
 <section class="hero">
@@ -247,6 +313,7 @@ try{if(!sessionStorage.d){document.documentElement.classList.add('first');sessio
 <h1>نركّب الباب، ونكمّل باقي البيت</h1>
 <p>تركيب وفك وصيانة الأبواب وغرف النوم والأقفال والستائر والباركيه، وكل أعمال الصيانة المنزلية في الرياض، من رقم واحد.</p>
 <div class="row"><a class="btn solid" href="tel:+966576069248"><svg class="i"><use href="#tel"/></svg>اتصل الآن</a><a class="btn wa" href="https://wa.me/966576069248"><svg class="i"><use href="#msg"/></svg>واتساب</a></div>
+<div class="quick"><a href="#doors"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V3h12v18M3 21h18M14.500 12v1"/></svg>أبواب</a><a href="#locks"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v10H6zM8.500 11V7a3.500 3.500 0 0 1 7 0v4M12 15v2"/></svg>أقفال ذكية</a><a href="#rooms"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V6M3 15h18v4M21 15v-3a3 3 0 0 0-3-3H8v6"/></svg>غرف نوم</a><a href="#floors"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 12h18M9 4v8M15 12v8"/></svg>باركيه وجدران</a><a href="#finish"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18M5 4v16c3-3 4-9 4-16M19 4v16c-3-3-4-9-4-16"/></svg>ستائر ومرايات</a></div>
 </div></div>
 <div class="leafs" aria-hidden="true"><i></i><i></i></div>
 </section>
@@ -274,6 +341,7 @@ try{if(!sessionStorage.d){document.documentElement.classList.add('first');sessio
 <button class="pin" data-p="4" style="left:38%;top:56.400%" aria-label="المسكة"></button>
 <button class="pin" data-p="5" style="left:50%;top:95.500%" aria-label="أسفل الباب"></button>
 </div>
+<div class="tip" aria-live="polite"><h3></h3><p></p><div class="nav"><button aria-label="السابق"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><span class="dots" aria-hidden="true"></span><button aria-label="التالي"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button></div></div>
 <ul class="parts rv">
 <li class="open"><button aria-expanded="true">إطار الباب</button><div class="pane"><div><p>إطار مايل أو منتفخ من الرطوبة يخلي الباب يحك مهما عدّلت فيه. نركّب إطار جديد على مقاس الفتحة، ونوزنه بالميزان قبل التثبيت، ونقفل الفراغات حوله.</p></div></div></li>
 <li><button aria-expanded="false">المفصلات</button><div class="pane"><div><p>الصرير ونزول الباب من طرفه سببهم غالبًا مفصلة مرتخية أو برغي فقد ثباته في الخشب. نشد أو نبدّل المفصلات ونرجّع الباب لمستواه.</p></div></div></li>
@@ -302,10 +370,11 @@ try{if(!sessionStorage.d){document.documentElement.classList.add('first');sessio
 </div></div></section>
 
 <section class="band navy" id="locks"><div class="wrap split flip">
-<div class="pic"><div class="doorframe rv"><picture><source type="image/avif" srcset="assets/lock-560.avif 560w,assets/lock-895.avif 895w" sizes="(max-width:780px) 90vw,400px"><img src="assets/lock-895.webp" width="895" height="1120" loading="lazy" decoding="async" alt="تركيب قفل ذكي أسود على باب خشب"></picture></div></div>
+<div class="pic"><div class="doorframe rv"><div class="swing"><picture><source type="image/avif" srcset="assets/lock-560.avif 560w,assets/lock-895.avif 895w" sizes="(max-width:780px) 94vw,400px"><img src="assets/lock-895.webp" width="895" height="1120" loading="lazy" decoding="async" alt="تركيب قفل ذكي أسود على باب خشب"></picture><button class="scan" aria-label="جرّب البصمة"></button></div><span class="hint" aria-live="polite">المس البصمة وجرّب</span></div></div>
 <div><h2 class="rv">قفل عادي ولا ذكي؟</h2>
 <p class="lead rv">نركّب النوعين. هذا الفرق اللي يهمك قبل ما تشتري.</p>
-<table class="rv"><thead><tr><td></td><th scope="col">عادي</th><th scope="col">ذكي</th></tr></thead><tbody>
+<div class="seg" data-s="1"><button aria-pressed="false">عادي</button><button aria-pressed="true">ذكي</button></div>
+<table class="rv" data-show="1"><thead><tr><td></td><th scope="col">عادي</th><th scope="col">ذكي</th></tr></thead><tbody>
 <tr><th scope="row">الفتح</th><td>مفتاح</td><td>بصمة أو رقم أو بطاقة، حسب الموديل</td></tr>
 <tr><th scope="row">يناسب</th><td>الغرف والمخازن والأبواب الداخلية</td><td>باب الشقة والمكتب والبيت اللي يدخله أكثر من شخص</td></tr>
 <tr><th scope="row">يحتاج</th><td>مقاس قريب من القفل القديم</td><td>سماكة باب مناسبة وبطاريات تتبدّل</td></tr>
@@ -328,7 +397,7 @@ try{if(!sessionStorage.d){document.documentElement.classList.add('first');sessio
 </div></div></section>
 
 <section id="finish" style="background:var(--white)">
-<div class="room"><picture><source type="image/avif" srcset="assets/curtains-760.avif 760w,assets/curtains-1344.avif 1344w" sizes="(max-width:780px) 130vw,100vw"><img src="assets/curtains-1344.webp" width="1344" height="756" loading="lazy" decoding="async" alt="غرفة نوم جاهزة فيها ستائر ومراية دائرية وباب خشب"></picture><i class="cur r" aria-hidden="true"></i><i class="cur l" aria-hidden="true"></i><i class="rod" aria-hidden="true"></i></div>
+<div class="room"><picture><source type="image/avif" srcset="assets/curtains-760.avif 760w,assets/curtains-1344.avif 1344w" sizes="(max-width:780px) 130vw,100vw"><img src="assets/curtains-1344.webp" width="1344" height="756" loading="lazy" decoding="async" alt="غرفة نوم جاهزة فيها ستائر ومراية دائرية وباب خشب"></picture><i class="cur r" aria-hidden="true"></i><i class="cur l" aria-hidden="true"></i><i class="rod" aria-hidden="true"></i><button class="pull">اقفل الستارة</button></div>
 <div class="wrap band" style="padding-top:48px">
 <h2 class="rv">اللمسات اللي تخلّص الغرفة</h2>
 <div class="fin">
@@ -420,12 +489,32 @@ const sync=()=>{
  $('#send span').textContent=c.length?`أرسل الطلب (${c.length})`:'أرسل واتساب';
  $('#send2 span').textContent=c.length?`أرسل الطلب (${c.length})`:'واتساب';
 };
-$('#svc').addEventListener('change',sync);$('#area').addEventListener('input',sync);$('#svc').addEventListener('submit',e=>e.preventDefault());sync();
+$('#svc').addEventListener('change',()=>{sync();const d=$('.dock');d.classList.remove('pop');void d.offsetWidth;d.classList.add('pop')});$('#area').addEventListener('input',sync);$('#svc').addEventListener('submit',e=>e.preventDefault());sync();
 
 /* تشريح الباب */
 const items=$$('.parts li'),pins=$$('.pin');
-const pick=n=>{items.forEach((l,i)=>{l.classList.toggle('open',i===n);l.firstElementChild.setAttribute('aria-expanded',i===n)});pins.forEach((p,i)=>p.setAttribute('aria-pressed',i===n));$('.stage').dataset.on=n};
+const pick=n=>{items.forEach((l,i)=>{l.classList.toggle('open',i===n);l.firstElementChild.setAttribute('aria-expanded',i===n)});pins.forEach((p,i)=>p.setAttribute('aria-pressed',i===n));$('.stage').dataset.on=n;cur=n;
+ const t=$('.tip');t.children[0].textContent=items[n].firstElementChild.textContent;t.children[1].textContent=items[n].querySelector('p').textContent;$$('.dots i').forEach((d,i)=>d.classList.toggle('on',i===n));t.classList.remove('go');void t.offsetWidth;t.classList.add('go')};
+let cur=0;const step=d=>pick((cur+d+items.length)%items.length);
+$('.dots').innerHTML='<i></i>'.repeat(items.length);
 items.forEach((l,i)=>l.firstElementChild.addEventListener('click',()=>pick(i)));pins.forEach((p,i)=>p.addEventListener('click',()=>pick(i)));pick(0);
+{const [a,b]=$$('.tip button');a.onclick=()=>step(-1);b.onclick=()=>step(1);let x=0,y=0;const t=$('.tip');
+t.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
+t.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5)step(dx>0?1:-1)},{passive:true})}
+
+/* القائمة */
+{const b=$('.burger'),m=$('#menu');m.inert=true;const set=o=>{b.setAttribute('aria-expanded',o);m.classList.toggle('on',o);m.inert=!o;document.documentElement.style.overflow=o?'hidden':''};
+b.onclick=()=>set(b.getAttribute('aria-expanded')!=='true');m.addEventListener('click',e=>e.target.closest('a')&&set(false));addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('on')){set(false);b.focus()}});matchMedia('(min-width:1021px)').addEventListener('change',()=>set(false))}
+
+/* القفل: البصمة والمقارنة */
+{const f=$('.doorframe'),h=$('.hint');let t;$('.scan').onclick=()=>{clearTimeout(t);f.classList.add('ok');h.textContent='تم، الباب انفتح';navigator.vibrate?.(40);t=setTimeout(()=>{f.classList.remove('ok');h.textContent='المس البصمة وجرّب'},2200)};
+const g=$('.seg'),k=[...g.children];k.forEach((b,i)=>b.onclick=()=>{g.dataset.s=$('#locks table').dataset.show=i;k.forEach((c,j)=>c.setAttribute('aria-pressed',i===j))})}
+
+/* الستارة */
+$('.pull').onclick=e=>{const o=$('.room').classList.toggle('in');e.target.textContent=o?'اقفل الستارة':'افتح الستارة'};
+
+/* خط التقدم */
+{let q=0;const f=()=>{q=0;const h=document.documentElement;$('.bar').style.transform=`scaleX(${Math.min(1,scrollY/(h.scrollHeight-innerHeight))})`};addEventListener('scroll',()=>{q||=requestAnimationFrame(f)},{passive:true})}
 
 /* ألواح الباركيه تتركب لوح لوح */
 {let h='',k=0;const c=['#c08a5a','#ad7547','#cf9c6b','#b98052'];
